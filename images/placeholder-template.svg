@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!--
+    Under-construction placeholder template (16:9, 1600×900).
+    The site generates this automatically for any project without screenshots,
+    using the project's name and phase. Edit this file (Inkscape, Figma, Krita…)
+    if you want a custom version as a real screenshot; change the two text lines below.
+  -->
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#8EC3F0" stroke-opacity=".08" stroke-width="2"/>
+    </pattern>
+    <pattern id="hazard" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="20" height="40" fill="#F0A07C"/>
+      <rect x="20" width="20" height="40" fill="#1C1612"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#111418"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="20" fill="url(#hazard)"/>
+  <rect y="880" width="1600" height="20" fill="url(#hazard)" opacity=".45"/>
+  <text x="96" y="400" font-family="'JetBrains Mono', Consolas, monospace" font-size="28" font-weight="500" letter-spacing="4.5" fill="#F0A07C">UNDER CONSTRUCTION</text>
+  <text x="96" y="490" font-family="Archivo, 'Segoe UI', Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-2" fill="#E4E8EE">Project name</text>
+  <text x="96" y="550" font-family="'JetBrains Mono', Consolas, monospace" font-size="26" letter-spacing="3" fill="#9AA3AE">CONCEPT</text>
+</svg>

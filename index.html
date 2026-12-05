@@ -1,522 +1,197 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of FicticiousDev (Connor Patrick) - Game developer specializing in 2D indie games using Godot Engine. Explore my completed games, tools, and projects.">
-  <meta name="keywords" content="game development, portfolio, Godot, indie games, 2D platformer, tower defense">
-  <meta name="author" content="FicticiousDev">
-  <title>Ficticious - Game Developer Portfolio</title>
-  
-  <!-- SEO & Social Meta Tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connor Patrick — Games, tools and experiments</title>
+  <meta name="description" content="Personal portfolio of Connor Patrick (FicticiousDev): indie games made in Godot, web tools, and engine experiments. Play Night Wave, There Be Spikes and Last Light.">
+  <meta name="author" content="Connor Patrick">
+  <meta name="theme-color" content="#0D0F12">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ficticiousdev.github.io/">
-  
-  <!-- Open Graph -->
+
   <meta property="og:site_name" content="FicticiousDev">
-  <meta property="og:title" content="FicticiousDev - Game Developer Portfolio">
-  <meta property="og:description" content="Portfolio of FicticiousDev (Connor Patrick) - Game developer specializing in 2D indie games using Godot Engine.">
-  <meta property="og:image" content="https://ficticiousdev.github.io/images/therebespikes-screenshot.png">
+  <meta property="og:title" content="Connor Patrick — Games, tools and experiments">
+  <meta property="og:description" content="Indie games made in Godot, web tools, and engine experiments.">
+  <meta property="og:image" content="https://ficticiousdev.github.io/images/projects/there-be-spikes/01.jpg">
   <meta property="og:url" content="https://ficticiousdev.github.io/">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
 
-
-  <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "FicticiousDev",
-    "url": "https://ficticiousdev.github.io",
-    "jobTitle": "Game Developer",
-    "knowsAbout": ["Game Development", "Godot", "C#", "C++", "JavaScript", "TypeScript"],
-    "sameAs": [
-      "https://ficticious.itch.io",
-      "https://github.com/FicticiousDev"
-    ]
+    "name": "Connor Patrick",
+    "alternateName": "FicticiousDev",
+    "url": "https://ficticiousdev.github.io/",
+    "jobTitle": "Game and software developer",
+    "homeLocation": { "@type": "Place", "name": "Durban, South Africa" },
+    "knowsAbout": ["Game development", "Godot", "GDScript", "C#", "JavaScript", "TypeScript", "C++"],
+    "sameAs": ["https://ficticious.itch.io", "https://github.com/FicticiousDev", "https://codepen.io/cp-pens"]
   }
   </script>
-  <link href="style.css" rel="stylesheet" />
-  <link rel="icon" href="favicon.ico" />
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body class="preload">
-  <!-- Header -->
-  <header class="header">
-    <div class="header-content">
-      <div class="logo">FicticiousDev</div>
-      <div class="header-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">☰</button>
-      </div>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+
+  <header class="header" id="top">
+    <div class="wrap">
+      <a class="brand" href="#about" aria-label="Connor Patrick, back to top">
+        <span class="brand__mark" aria-hidden="true">CP</span>
+        <span class="brand__name">Connor Patrick</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#about"><span>01</span>About</a>
+        <a href="#work"><span>02</span>Work</a>
+        <a href="#toolkit"><span>03</span>Toolkit</a>
+        <a href="#contact"><span>04</span>Contact</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <div class="nav-section">
-      <div class="nav-title">Navigation</div>
-      <div class="nav-links">
-        <a href="#about" class="nav-link">About</a>
-      </div>
-    </div>
-    
-    <div class="nav-section">
-      <div class="nav-title">Games</div>
-      <div class="nav-links">
-        <a href="#nightwave" class="nav-link">Night Wave TD</a>
-        <a href="#therebespikes" class="nav-link">There Be Spikes</a>
-        <a href="#dice" class="nav-link">Dice Rogue-lite</a>
-        <a href="#hoverracer" class="nav-link">Hover Racer</a>
-        <a href="#soulsvania" class="nav-link">Soulsvania</a>
-      </div>
-    </div>
-    
-    <div class="nav-section">
-      <div class="nav-title">Game Jams</div>
-      <div class="nav-links">
-        <a href="#lastlight" class="nav-link">Last Light</a>
-      </div>
-    </div>
-    
-    <div class="nav-section">
-      <div class="nav-title">Tools</div>
-      <div class="nav-links">
-        <a href="#listbuilder" class="nav-link">40K List Builder 8th</a>
-        <a href="#codepen" class="nav-link">CodePen</a>
-      </div>
-    </div>
-    
-    <div class="nav-section">
-      <div class="nav-title">Archive</div>
-      <div class="nav-links">
-        <a href="#shelved" class="nav-link">Shelved Projects</a>
-      </div>
-    </div>
-    
-    <div class="nav-section">
-      <div class="nav-title">Resume</div>
-      <div class="nav-links">
-        <a href="#cv" class="nav-link">CV / Resume</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content -->
-  <main class="main-content">
-    <!-- Hero Section -->
-    <section class="hero content-section">
-      <div class="anchor" id="about"></div>
-      <div class="hero-content">
-        <h1>Game Developer & Creative Technologist</h1>
-        <p class="hero-subtitle">
-          Passionate about creating engaging game experiences and innovative tools.
-        </p>
-        <p class="hero-description">
-          This portfolio showcases my journey in game development, primarily using the Godot engine. 
-          My focus is on creating polished, enjoyable experiences across various genres - from precision 
-          platformers to tower defense games. I believe in learning by doing, which is why you'll find 
-          a mix of completed projects, ongoing work, and experimental prototypes here.
-        </p>
-        <p class="hero-description">
-          After experimenting with building game engines from scratch in JavaScript, TypeScript, C#, and C++, 
-          I realized that my true passion lies in designing and creating games rather than engines. This led me to Godot, 
-          where I can focus on what matters most: crafting memorable gameplay experiences.
-        </p>
-        <div style="text-align: right; margin-top: 20px;">
-          <a href="#cv" class="project-link" style="display: inline-block;">View CV / Resume →</a>
+  <main>
+    <!-- 01 About -->
+    <section class="hero" id="about" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="reveal">
+          <p class="label">01 — Connor Patrick · Durban, South Africa</p>
+          <h1 id="hero-title">Games, tools and the odd <em>engine.</em></h1>
+          <p class="hero__lead">
+            This is where I keep my personal projects: 2D and 3D games made in Godot, plus the tools and
+            experiments I build along the way.
+          </p>
+          <p class="hero__lead">
+            I spent a long time writing engines from scratch in JavaScript, TypeScript and C++ before admitting
+            I'd rather be making the games themselves. Some of what's here is finished, some is still in the
+            workshop, and some is in the archive.
+          </p>
+          <div class="hero__links">
+            <a class="btn btn--primary" href="#work">See the work</a>
+            <a class="btn" href="https://ficticious.itch.io" target="_blank" rel="noopener">itch.io <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://github.com/FicticiousDev" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
+
+        <figure class="attract reveal" id="attract" aria-label="Featured projects" hidden>
+          <div class="attract__screen" id="attract-screen"></div>
+          <figcaption class="attract__bar">
+            <span class="attract__title" id="attract-title"></span>
+            <span class="attract__pips" id="attract-pips"></span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <div class="section-divider"></div>
-
-    <!-- Games Section -->
-    <section class="content-section">
-      <div class="category-header">
-        <h2>Games</h2>
-      </div>
-      
-      <div class="projects-grid">
-        <!-- Night Wave TD -->
-        <div class="project-card has-media">
-          <div class="anchor" id="nightwave"></div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Night Wave Tower Defence</h3>
-              <span class="project-status status-complete">Complete</span>
-            </div>
-            <p class="project-description">
-              A tower defence game inspired by Kingdom Rush, with a unique twist: monsters are obscured by 
-              darkness, requiring players to build illumination towers before defensive towers can target enemies. 
-              Strategic light placement is key to victory.
-            </p>
-            <div class="project-embed">
-              <iframe src="https://itch.io/embed/3023851?linkback=true&border_width=0&bg_color=0a0a0f&fg_color=e8e8f0&link_color=00d4ff&border_color=363636" width="100%" height="167"></iframe>
-            </div>
-          </div>
-          <div class="project-media">
-            <img src="images/nightwave-screenshot.png" alt="Night Wave Tower Defence gameplay" class="project-image">
-          </div>
+    <!-- 02 Work -->
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-head__num">02</span>
+          <h2 id="work-title">Selected <em>work</em></h2>
+          <p class="sec-head__aside">Finished games you can play right now, projects still in development, and an archive of the ones that taught me something.</p>
         </div>
 
-        <!-- There Be Spikes -->
-        <div class="project-card has-media">
-          <div class="anchor" id="therebespikes"></div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">There Be Spikes</h3>
-              <span class="project-status status-complete">Complete</span>
-            </div>
-            <p class="project-description">
-              A 2D precision platformer focused on platforming puzzles and speedrunning. This project served 
-              as a testing ground for refining movement mechanics intended for my upcoming soulsvania project. 
-              I created nearly all assets myself, including art and animations (with the only exceptions being the 
-              fonts and icons for all the button prompts).
-            </p>
-            <div class="project-embed">
-              <iframe src="https://itch.io/embed/4213428?linkback=true&border_width=0&bg_color=0a0a0f&fg_color=e8e8f0&link_color=00d4ff&border_color=363636" width="100%" height="167"></iframe>
-            </div>
-          </div>
-          <div class="project-media">
-            <img src="images/therebespikes-screenshot.png" alt="There Be Spikes gameplay" class="project-image">
-          </div>
+        <div class="filters" role="group" aria-label="Filter by type">
+          <button type="button" class="chip" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-cat="game" aria-pressed="false">Games</button>
+          <button type="button" class="chip" data-cat="app" aria-pressed="false">Apps &amp; tools</button>
+          <button type="button" class="chip" data-cat="experiment" aria-pressed="false">Experiments</button>
         </div>
+        <p class="tech-note" id="tech-note" aria-live="polite"></p>
 
-        <!-- Unamed Dice Rogue-lite -->
-        <div class="project-card has-media">
-          <div class="anchor" id="dice"></div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Unnamed Dice Rogue-lite</h3>
-              <span class="project-status status-progress">Ongoing</span>
-            </div>
-            <p class="project-description">
-              A mix of both 2D and 3D elements, this project is currently in the design phase.
-              The player plays on a 2D hexagonal grid controlling a character with simplified Warhammer-model-esq 
-              stats. Each room is a new encounter and progress routes are procedural, similar to Hades. Along the 
-              way the player will collect dice which serve as the primary mechanic. The dice are the 3D element - 
-              the player has a collection of them that is grown and refined as the game progresses. Dice are assigned 
-              at the start of each turn to movement, defense, or attack. Then rolled to determine the outcome.
-            </p>
-          </div>
-          <div class="project-media">
-            <img src="images/dicepoc.jpg" alt="Dice simulation POC" class="project-image">
-          </div>
-        </div>
+        <noscript>
+          <p class="empty">The project browser needs JavaScript. You can play my games on
+            <a href="https://ficticious.itch.io">itch.io</a> and browse code on
+            <a href="https://github.com/FicticiousDev">GitHub</a>.</p>
+        </noscript>
 
-        <!-- Unamed Hover Racer -->
-        <div class="project-card has-media">
-          <div class="anchor" id="hoverracer"></div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Unnamed Hover Racer</h3>
-              <span class="project-status status-progress">Ongoing</span>
-            </div>
-            <p class="project-description">
-              A 3D racing game, this project is still in the proof-of-concept phase.
-              Originally inspired by a curiosity about the complexity of the physics involved in a Star Wars-styled 
-              pod-racer. These physics were implemented and found to not feel all that great for a game due to the drag 
-              caused by the pod's weight. So I pivoted the idea into a more traditional hover-racer styled game with 
-              less realistic physics.  
-              The idea now being focused on futuristic chariot racing where the engines are more traditionally attached 
-              to the chariot and the chariot itself not really having much impact on the physics.  
-              Ultimately this is intended to be a single-player focused game with a narrative campaign. Casual 
-              multiplayer is also planned as an alternative mode.
-            </p>
-          </div>
-          <div class="project-media">
-            <img src="images/racerpoc.jpg" alt="Chariot physics POC" class="project-image">
-          </div>
-        </div>
-
-        <!-- Soulsvania -->
-        <div class="project-card">
-          <div class="anchor" id="soulsvania"></div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Unnamed Soulsvania Platformer</h3>
-              <span class="project-status status-hold">Design Phase</span>
-            </div>
-            <p class="project-description">
-              A 2D souls-like metroidvania set in a dark fantasy world, inspired by Hollow Knight and 
-              Salt & Sanctuary. This ambitious project combines challenging combat, exploration, and 
-              atmospheric storytelling. Currently on hold while I complete other projects and refine 
-              the core mechanics.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- Game Jams Section -->
-    <section class="content-section">
-      <div class="category-header">
-        <h2>Game Jams</h2>
-      </div>
-      
-      <div class="projects-grid">
-        <!-- Last Light -->
-        <div class="project-card has-media">
-          <div class="anchor" id="lastlight"></div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Last Light</h3>
-              <span class="project-status status-complete">Complete</span>
-            </div>
-            <p class="project-description">
-              My first game jam entry! A 3D first-person horror game where players must escape a maze 
-              inhabited by an angry ghost. Created for the Hawktober Horrors Game Jam in 2025, this 
-              project pushed me to work in 3D and explore atmospheric horror mechanics under tight time constraints.
-            </p>
-            <div class="project-embed">
-              <iframe src="https://itch.io/embed/3907764?border_width=0&bg_color=0a0a0f&fg_color=e8e8f0&link_color=00d4ff&border_color=363636" width="100%" height="167"></iframe>
-            </div>
-          </div>
-          <div class="project-media">
-            <img src="images/lastlight-screenshot.jpg" alt="Last Light gameplay" class="project-image">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- Tools Section -->
-    <section class="content-section">
-      <div class="category-header">
-        <h2>Tools & Experiments</h2>
-      </div>
-      
-      <div class="projects-grid">
-        <!-- 40K List Builder -->
-        <div class="project-card has-media">
-          <div class="anchor" id="listbuilder"></div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Warhammer 40K 8th Edition List Builder</h3>
-              <span class="project-status status-hold">Not Active</span>
-            </div>
-            <p class="project-description">
-              A web-based army list builder for Warhammer 40K 8th Edition. Born from frustration with 
-              existing tools, this application streamlines the army building process. Currently supports 
-              Craftworlds, Harlequins, and Ynnari factions. Not active while I'm not actively playing 40K.
-              <br/><br/>
-              I intend to replace this with a more feature-rich and up-to-date version, but I'm not sure 
-              when I'll have the time to do so.
-            </p>
-            <a href="https://ficticiousdev.github.io/40kListBuilder/" class="project-link" target="_blank" rel="noopener">
-              Try it on GitHub Pages →
-            </a>
-          </div>
-          <div class="project-media">
-            <img class="scalingImage" src="images/lb-screen1.jpg" alt="40K List Builder Screenshot" />
-          </div>
-        </div>
-
-        <!-- CodePen -->
-        <div class="project-card has-media">
-          <div class="anchor" id="codepen"></div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">CodePen Experiments</h3>
-              <span class="project-status status-hold">Not Active</span>
-            </div>
-            <p class="project-description">
-              A collection of physics simulations and 2D game mechanics experiments. These pens explore 
-              collision detection, physics resolution, and various game programming challenges. Updated 
-              whenever I'm experimenting with new concepts or techniques within the JavaScript domain.
-            </p>
-            <a href="https://codepen.io/cp-pens/" class="project-link" target="_blank" rel="noopener">
-              View CodePen Profile →
-            </a>
-          </div>
-          <div class="project-media">
-            <p data-height="535" data-theme-id="dark" data-slug-hash="JeGWJm" data-default-tab="js,result" 
-               data-user="cp-pens" data-pen-title="2D Physics Module" class="codepen">
-              See the Pen <a href="https://codepen.io/cp-pens/pen/JeGWJm/">2D Physics Module</a> by Connor 
-              (<a href="https://codepen.io/cp-pens">cp-pens</a>) on <a href="https://codepen.io">CodePen</a>.
-            </p>
-            <script async src="https://static.codepen.io/assets/embed/ei.js"></script>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- Shelved Projects Section -->
-    <section class="content-section">
-      <div class="anchor" id="shelved"></div>
-      <div class="category-header">
-        <h2>Shelved Projects</h2>
-      </div>
-      
-      <p style="margin-bottom: var(--spacing-lg);">
-        Every developer has a graveyard of projects that taught valuable lessons. Here are some of mine:
-      </p>
-      
-      <div class="projects-grid">
-        <!-- 2D Game Engine -->
-        <div class="project-card">
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">2D Game Engine (JavaScript/TypeScript/WebGL2)</h3>
-              <span class="project-status status-shelved">Shelved</span>
-            </div>
-            <p class="project-description">
-              Over 3 different variations of this project I built complete ECS architectures, 
-              asset management systems, audio managers, and scene managers from scratch. 
-              Started with JavaScript, then migrated to TypeScript. Began developing a custom 
-              WebGL2 renderer but realized I was enjoying engine development enough to warrant trying 
-              it in a more game-appropriate language - C++.
-            </p>
-          </div>
-        </div>
-
-        <!-- 2D Game Engine -->
-        <div class="project-card">
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">2D Game Engine (C++/OpenGL)</h3>
-              <span class="project-status status-shelved">Shelved</span>
-            </div>
-            <p class="project-description">
-              Following The Cherno's excellent YouTube series, I built a 2D game engine using C++ and OpenGL. 
-              While incredibly educational, the scope became too large. I realized that if I wanted to actually 
-              create games before retiring, I should use existing engines rather than building my own from scratch.
-            </p>
-          </div>
-        </div>
-
-        <!-- 3D Arena Shooter -->
-        <div class="project-card">
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">3D Parkour Arena Shooter</h3>
-              <span class="project-status status-shelved">Shelved</span>
-            </div>
-            <p class="project-description">
-              A parkour-based multiplayer shooter concept developed in Godot. Had some interesting movement 
-              mechanics, but other projects took priority. May revisit the core movement system in future projects.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- CV Section -->
-    <section class="content-section">
-      <div class="anchor" id="cv"></div>
-      <div class="category-header">
-        <h2>Curriculum Vitae</h2>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Experience -->
-        <div class="project-card">
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Professional Experience</h3>
-            </div>
-            <div style="margin-bottom: 20px;">
-              <h4 style="margin-bottom: 5px; color: var(--accent-primary);">Senior Software Developer - Game Development</h4>
-              <p style="margin-bottom: 5px; font-weight: 600;">Stormcraft Studios • 2024 - Present</p>
-              <ul style="padding-left: 20px; color: var(--text-secondary);">
-                <li>Front end web-game development with JavaScript</li>
-                <li>Extended and maintained internal engine and tools.</li>
-              </ul>
-            </div>
-            <div style="margin-bottom: 20px;">
-              <h4 style="margin-bottom: 5px; color: var(--accent-primary);">Software Developer - Game Development</h4>
-              <p style="margin-bottom: 5px; font-weight: 600;">Stormcraft Studios • 2017 - 2024</p>
-              <ul style="padding-left: 20px; color: var(--text-secondary);">
-                <li>Front end web-game development with JavaScript</li>
-                <li>Extended and maintained internal engine and tools.</li>
-                <li>Explored back-end service development with C# and .NET</li>
-              </ul>
-            </div>
+        <div id="group-live">
+          <div class="sub-head"><h3 class="label">Playable now</h3><span class="label count" data-count></span></div>
+          <div class="ls">
             <div>
-              <h4 style="margin-bottom: 5px; color: var(--accent-primary);">Software Developer - Game Development</h4>
-              <p style="margin-bottom: 5px; font-weight: 600;">Derivco • 2015 - 2016</p>
-              <ul style="padding-left: 20px; color: var(--text-secondary);">
-                <li>Front end web-game development with Flash and ActionScript 3.0.</li>
-                <li>Extended and maintained internal engine and tools.</li>
-              </ul>
+              <ol class="ls__list" id="ls-list"></ol>
+            </div>
+            <div class="stage" id="stage" aria-live="polite">
+              <div class="stage__screen" id="stage-screen"></div>
+              <div class="stage__info" id="stage-info"></div>
             </div>
           </div>
         </div>
 
-        <!-- Skills -->
-        <div class="project-card">
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Technical Skills / Experience</h3>
-            </div>
-            
-            <h4 style="margin-bottom: 10px; color: var(--accent-primary);">Game Engines & Frameworks</h4>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
-              <span class="project-status status-progress">Godot</span>
-              <span class="project-status status-progress">Unity</span>
-              <span class="project-status status-progress">OpenGL</span>
-            </div>
-
-            <h4 style="margin-bottom: 10px; color: var(--accent-primary);">Languages</h4>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
-              <span class="project-status status-progress">C#</span>
-              <span class="project-status status-progress">GDScript</span>
-              <span class="project-status status-progress">C++</span>
-              <span class="project-status status-progress">JavaScript / TS</span>
-              <span class="project-status status-progress">Python</span>
-              <span class="project-status status-progress">ActionScript 3.0</span>
-              <span class="project-status status-progress">Java</span>
-            </div>
-
-            <h4 style="margin-bottom: 10px; color: var(--accent-primary);">Tools</h4>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <span class="project-status status-progress">Git</span>
-              <span class="project-status status-progress">Visual Studio Code</span>
-              <span class="project-status status-progress">Antigravity</span>
-              <span class="project-status status-progress">Visual Studio</span>
-              <span class="project-status status-progress">Webstorm</span>
-              <span class="project-status status-progress">Krita</span>
-              <span class="project-status status-progress">Audacity</span>
-              <span class="project-status status-progress">LMMS</span>
-            </div>
-          </div>
+        <div id="group-dev">
+          <div class="sub-head"><h3 class="label">In development</h3><span class="label count" data-count></span></div>
+          <div class="dev-grid" id="dev-grid"></div>
         </div>
 
-        <!-- Education -->
-        <div class="project-card">
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Education</h3>
-            </div>
-            <div>
-              <h4 style="margin-bottom: 5px; color: var(--accent-primary);">BSc Computer Science</h4>
-              <p style="margin-bottom: 5px; font-weight: 600;">University of Cape Town • 2011 - 2014</p>
-              <p class="project-description">
-                Graduated with Honors. Co-majored in Computer Games Design.
-                <br/>
-                <strong>Relevant Coursework:</strong> Data Structures, Algorithms, Game Design Principles and Techniques.
-              </p>
-            </div>
-          </div>
+        <div id="group-archive">
+          <div class="sub-head"><h3 class="label">Archive</h3><span class="label count" data-count></span></div>
+          <p class="sec-head__aside" style="margin:0 0 20px">Every developer has a graveyard of projects that taught them something. Here's mine.</p>
+          <ul class="arc-list" id="arc-list"></ul>
         </div>
+
+        <p class="empty" id="work-empty" hidden>Nothing matches that filter. <button type="button" class="linkish" data-clear>Show everything</button></p>
       </div>
-      
-      <div style="text-align: center; margin-top: 40px;">
-        <a href="#" class="project-link" style="display: inline-block;">Download Full Resume (PDF) (Comming Soon)</a>
+    </section>
+
+    <!-- 03 Toolkit -->
+    <section id="toolkit" aria-labelledby="toolkit-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-head__num">03</span>
+          <h2 id="toolkit-title">Toolkit</h2>
+          <p class="sec-head__aside">What I use on my own projects. Pick one to see where I've used it.</p>
+        </div>
+        <div class="tk reveal" id="toolkit-groups"></div>
+      </div>
+    </section>
+
+    <!-- 04 Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-head__num">04</span>
+          <h2 id="contact-title">Say <em>hello</em></h2>
+        </div>
+        <div class="contact reveal">
+          <div>
+            <a class="contact__mail" href="mailto:patrick.connor.j@gmail.com">patrick.connor.j@gmail.com</a>
+            <div class="contact__copy"><button type="button" class="btn" id="copy-mail">Copy email</button></div>
+          </div>
+          <ul class="contact__list">
+            <li><span class="label">itch.io</span><span><a href="https://ficticious.itch.io" target="_blank" rel="noopener">ficticious.itch.io ↗</a></span></li>
+            <li><span class="label">GitHub</span><span><a href="https://github.com/FicticiousDev" target="_blank" rel="noopener">FicticiousDev ↗</a></span></li>
+            <li><span class="label">CodePen</span><span><a href="https://codepen.io/cp-pens" target="_blank" rel="noopener">cp-pens ↗</a></span></li>
+            <li><span class="label">Based in</span><span>Durban, South Africa · open to relocation</span></li>
+            <li id="cv-row"><span class="label">CV</span><span><a href="assets/connor-patrick-cv.pdf" download>Download PDF ↓</a></span></li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
-  <script src="theme-toggle.js"></script>
-</body>
+  <footer class="footer">
+    <div class="wrap">
+      <p class="label">© <span id="year">2026</span> Connor Patrick · Hand-built, hosted on GitHub Pages</p>
+    </div>
+  </footer>
 
+  <dialog class="dlg" id="dlg" aria-labelledby="dlg-title">
+    <div class="dlg__top"><button type="button" class="dlg__close" data-close>Close <span aria-hidden="true">✕</span></button></div>
+    <div class="dlg__body" id="dlg-body"></div>
+  </dialog>
+
+
+  <script src="js/bg.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/site.js"></script>
+</body>
 </html>

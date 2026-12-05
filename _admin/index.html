@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Project editor — local</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body class="ed">
+  <header class="ed-bar">
+    <div class="ed-bar__l">
+      <span class="brand__mark" aria-hidden="true">CP</span>
+      <div>
+        <p class="ed-bar__title">Project editor</p>
+        <p class="label" id="ed-state">Loading…</p>
+      </div>
+    </div>
+    <div class="ed-bar__r">
+      <a class="btn" href="../" target="_blank" rel="noopener">View site ↗</a>
+      <button type="button" class="btn" id="ed-revert">Discard changes</button>
+      <button type="button" class="btn btn--primary" id="ed-save">Save</button>
+    </div>
+  </header>
+
+  <div class="ed-banner" id="ed-banner" hidden></div>
+
+  <div class="ed-layout">
+    <!-- Project list -->
+    <aside class="ed-list" aria-label="Projects">
+      <div class="ed-list__head">
+        <h2 class="label">Projects</h2>
+        <button type="button" class="btn btn--primary btn--sm" id="ed-new">+ New</button>
+      </div>
+      <ol id="ed-projects" class="ed-projects"></ol>
+      <p class="ed-hint">Drag to reorder, or use Alt + ↑ / ↓. Order sets the order on the site.</p>
+    </aside>
+
+    <!-- Form -->
+    <main class="ed-form" id="ed-form" aria-live="polite">
+      <p class="ed-empty" id="ed-none">Select a project, or create a new one.</p>
+
+      <form id="ed-fields" hidden autocomplete="off" novalidate>
+        <div class="ed-form__head">
+          <h1 class="ed-form__title" id="ed-title">Project</h1>
+          <button type="button" class="btn btn--danger" id="ed-delete">Delete project</button>
+        </div>
+
+        <div class="field">
+          <label for="f-title">Project name <span class="req">required</span></label>
+          <input id="f-title" name="title" type="text" required>
+          <p class="err" data-err="title"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select id="f-status" name="status">
+            <option value="released">Released · shows under Playable now</option>
+            <option value="jam">Jam entry · shows under Playable now</option>
+            <option value="in-progress">In progress · shows under In development</option>
+            <option value="design">Design · shows under In development</option>
+            <option value="paused">Paused · shows in Archive</option>
+            <option value="shelved">Shelved · shows in Archive</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-description">Description</label>
+          <textarea id="f-description" name="description" rows="7"></textarea>
+          <p class="help">Leave a blank line between paragraphs.</p>
+        </div>
+
+        <fieldset class="field-group">
+          <legend class="label">Links</legend>
+          <div class="field">
+            <label for="f-itch">itch.io link</label>
+            <input id="f-itch" name="itch" type="url" placeholder="https://ficticious.itch.io/game-name">
+            <p class="err" data-err="itch"></p>
+          </div>
+          <div class="field">
+            <label for="f-steam">Steam link</label>
+            <input id="f-steam" name="steam" type="url" placeholder="https://store.steampowered.com/app/000000/Game_Name/">
+            <p class="err" data-err="steam"></p>
+          </div>
+          <div class="field field--row">
+            <div class="field">
+              <label for="f-other-label">Other link text</label>
+              <input id="f-other-label" name="otherLabel" type="text" placeholder="Open the app">
+            </div>
+            <div class="field">
+              <label for="f-other-url">Other link URL</label>
+              <input id="f-other-url" name="otherUrl" type="url" placeholder="https://…">
+              <p class="err" data-err="other"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend class="label">Screenshots</legend>
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add screenshots">
+            <input type="file" id="f-files" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+            <strong>Drop images here</strong> or click to choose · converted to WebP, max 1600px wide
+          </div>
+          <ol class="shots" id="shots"></ol>
+          <p class="help">Drag to reorder, or use the arrows. The first screenshot opens the gallery. <b>Background</b> picks the image used on cards and the level-select stage; if none is picked, the first one is used. Projects with no screenshots get the under-construction placeholder.</p>
+        </fieldset>
+
+        <details class="more" id="more">
+          <summary class="label">More details</summary>
+          <div class="field">
+            <label for="f-summary">One-line summary</label>
+            <input id="f-summary" name="summary" type="text" maxlength="140" placeholder="Shown in lists and cards">
+          </div>
+          <div class="field field--row">
+            <div class="field">
+              <label for="f-category">Category</label>
+              <select id="f-category" name="category">
+                <option value="game">Game</option>
+                <option value="app">App / tool</option>
+                <option value="experiment">Experiment</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-phase">Phase</label>
+              <select id="f-phase" name="phase">
+                <option value="">None</option>
+                <option value="concept">Concept</option>
+                <option value="design">Design</option>
+                <option value="prototype">Prototype</option>
+                <option value="production">Production</option>
+                <option value="polish">Polish</option>
+                <option value="released">Released</option>
+                <option value="jam">Jam entry</option>
+                <option value="shelved">Shelved</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-year">Year</label>
+              <input id="f-year" name="year" type="text" inputmode="numeric" maxlength="9" placeholder="2026">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-tags">Tags <span class="help-inline">comma separated</span></label>
+            <input id="f-tags" name="tags" type="text" placeholder="2D, Platformer, Speedrun">
+          </div>
+          <div class="field">
+            <label for="f-tech">Made with <span class="help-inline">comma separated, feeds the Toolkit section</span></label>
+            <input id="f-tech" name="tech" type="text" placeholder="Godot, GDScript, Krita">
+          </div>
+          <div class="field">
+            <label for="f-platforms">Platforms <span class="help-inline">comma separated</span></label>
+            <input id="f-platforms" name="platforms" type="text" placeholder="Browser, Windows, Linux">
+          </div>
+          <div class="field field--row">
+            <div class="field">
+              <label for="f-embed">itch.io widget ID <span class="help-inline">optional</span></label>
+              <input id="f-embed" name="embedId" type="text" inputmode="numeric" placeholder="3023851">
+              <p class="help">On itch.io: Edit game → Distribute → Embed game. It's the number in the widget URL.</p>
+            </div>
+            <div class="field">
+              <label for="f-id">Project ID</label>
+              <input id="f-id" name="id" type="text" pattern="[a-z0-9-]+">
+              <p class="help" id="f-id-help">Used in the URL (#project/…) and image folder.</p>
+              <p class="err" data-err="id"></p>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="f-featured" name="featured"> Feature in the hero image carousel</label>
+        </details>
+      </form>
+    </main>
+
+    <!-- Preview -->
+    <section class="ed-preview" aria-label="Preview">
+      <h2 class="label">Preview</h2>
+      <div id="pv-card" class="pv-card"></div>
+      <div id="pv-detail" class="pv-detail"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/render.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

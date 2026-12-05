@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "night-wave",
+      "title": "Night Wave",
+      "category": "game",
+      "status": "released",
+      "phase": "released",
+      "year": "2024",
+      "summary": "Tower defence where the monsters only exist once you light them up.",
+      "description": "A tower defence game inspired by Kingdom Rush, with a twist: monsters are hidden in darkness, so you have to build illumination towers before your defensive towers can target anything. Where you put the light decides whether you win.",
+      "platforms": [
+        "Browser",
+        "Windows",
+        "Linux"
+      ],
+      "tags": [
+        "2D",
+        "Strategy",
+        "Tower defence"
+      ],
+      "tech": [
+        "Godot",
+        "GDScript",
+        "Krita",
+        "Audacity"
+      ],
+      "links": [
+        {
+          "label": "Play on itch.io",
+          "url": "https://ficticious.itch.io/night-wave",
+          "kind": "itch"
+        }
+      ],
+      "embed": {
+        "kind": "itch",
+        "id": "3023851"
+      },
+      "cover": "images/projects/night-wave/01.jpg",
+      "screenshots": [
+        "images/projects/night-wave/01.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "there-be-spikes",
+      "title": "There Be Spikes",
+      "category": "game",
+      "status": "released",
+      "phase": "released",
+      "year": "2026",
+      "summary": "A minimalist precision platformer built for speedrunning.",
+      "description": "A 2D precision platformer about platforming puzzles and speedrunning. It was my testing ground for the movement I want in the soulsvania project. I made nearly all of it myself, including the art, animation and sound. The only exceptions are the fonts and the button-prompt icons.",
+      "platforms": [
+        "Browser",
+        "Windows",
+        "Linux"
+      ],
+      "tags": [
+        "2D",
+        "Platformer",
+        "Speedrun"
+      ],
+      "tech": [
+        "Godot",
+        "GDScript",
+        "Krita",
+        "LMMS",
+        "Audacity"
+      ],
+      "links": [
+        {
+          "label": "Play on itch.io",
+          "url": "https://ficticious.itch.io/there-be-spikes",
+          "kind": "itch"
+        }
+      ],
+      "embed": {
+        "kind": "itch",
+        "id": "4213428"
+      },
+      "cover": "images/projects/there-be-spikes/01.jpg",
+      "screenshots": [
+        "images/projects/there-be-spikes/01.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "last-light",
+      "title": "Last Light",
+      "category": "game",
+      "status": "jam",
+      "phase": "jam",
+      "year": "2025",
+      "summary": "First-person horror: escape a dark maze while its ghost hunts you.",
+      "description": "My first game jam entry, made for Hawktober Horrors 2025. A 3D first-person horror game where you have to escape a maze haunted by an angry ghost. It pushed me into 3D and atmospheric horror on a tight deadline.",
+      "platforms": [
+        "Windows"
+      ],
+      "tags": [
+        "3D",
+        "Horror",
+        "Game jam"
+      ],
+      "tech": [
+        "Godot",
+        "GDScript"
+      ],
+      "links": [
+        {
+          "label": "Download on itch.io",
+          "url": "https://ficticious.itch.io/last-light",
+          "kind": "itch"
+        }
+      ],
+      "embed": {
+        "kind": "itch",
+        "id": "3907764"
+      },
+      "cover": "images/projects/last-light/01.jpg",
+      "screenshots": [
+        "images/projects/last-light/01.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "40k-list-builder",
+      "title": "40K List Builder",
+      "category": "app",
+      "status": "released",
+      "phase": "released",
+      "year": "2018",
+      "summary": "A web army list builder for Warhammer 40K 8th edition. No longer maintained.",
+      "description": "A web-based army list builder for Warhammer 40K 8th Edition, built out of frustration with the tools that existed at the time. It supports Craftworlds, Harlequins and Ynnari.\n\nI'm not maintaining it while I'm not playing 40K. I'd like to replace it with a more feature-rich, up-to-date version one day.",
+      "platforms": [
+        "Browser"
+      ],
+      "tags": [
+        "Web app",
+        "Tool"
+      ],
+      "tech": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "links": [
+        {
+          "label": "Open the app",
+          "url": "https://ficticiousdev.github.io/40kListBuilder/",
+          "kind": "web"
+        }
+      ],
+      "embed": null,
+      "cover": "images/projects/40k-list-builder/01.jpg",
+      "screenshots": [
+        "images/projects/40k-list-builder/01.jpg"
+      ],
+      "featured": false
+    },
+    {
+      "id": "dice-roguelite",
+      "title": "Dice Rogue-lite",
+      "category": "game",
+      "status": "in-progress",
+      "phase": "design",
+      "year": "2026",
+      "summary": "A hex-grid rogue-lite where the dice you collect are the whole combat system.",
+      "description": "A mix of 2D and 3D, currently in the design phase. You move a character with simplified, Warhammer-style stats around a 2D hexagonal grid. Every room is a new encounter, and the routes through a run are procedural, a bit like Hades.\n\nThe dice are the 3D part and the core mechanic. You grow and refine a collection of them over the run. At the start of each turn you assign dice to movement, defence or attack, then roll them to decide what happens.",
+      "platforms": [],
+      "tags": [
+        "Rogue-lite",
+        "Turn-based",
+        "Hex grid"
+      ],
+      "tech": [],
+      "links": [],
+      "embed": null,
+      "cover": "images/projects/dice-roguelite/01.jpg",
+      "screenshots": [
+        "images/projects/dice-roguelite/01.jpg"
+      ],
+      "featured": false
+    },
+    {
+      "id": "hover-racer",
+      "title": "Hover Racer",
+      "category": "game",
+      "status": "in-progress",
+      "phase": "prototype",
+      "year": "2026",
+      "summary": "Futuristic chariot racing, currently a physics proof of concept.",
+      "description": "A 3D racing game, still at the proof-of-concept stage. It started as curiosity about the physics behind a Star Wars-style pod racer. I implemented those physics, but the pod's weight created so much drag that it didn't feel good to play, so I pivoted to a more traditional hover racer with looser physics.\n\nThe idea now is futuristic chariot racing. The engines are attached to the chariot in a more conventional way, and the chariot itself has little effect on the physics. It's planned as a single-player game with a narrative campaign, with casual multiplayer as a second mode.",
+      "platforms": [],
+      "tags": [
+        "3D",
+        "Racing",
+        "Physics"
+      ],
+      "tech": [],
+      "links": [],
+      "embed": null,
+      "cover": "images/projects/hover-racer/01.jpg",
+      "screenshots": [
+        "images/projects/hover-racer/01.jpg"
+      ],
+      "featured": false
+    },
+    {
+      "id": "soulsvania",
+      "title": "Soulsvania",
+      "category": "game",
+      "status": "design",
+      "phase": "concept",
+      "year": "",
+      "summary": "A 2D souls-like metroidvania set in a dark fantasy world.",
+      "description": "A 2D souls-like metroidvania inspired by Hollow Knight and Salt & Sanctuary, combining challenging combat, exploration and atmospheric storytelling. It's on hold while I finish other projects, and There Be Spikes was where I worked on its movement.",
+      "platforms": [],
+      "tags": [
+        "2D",
+        "Metroidvania",
+        "Souls-like"
+      ],
+      "tech": [],
+      "links": [],
+      "embed": null,
+      "cover": "",
+      "screenshots": [],
+      "featured": false
+    },
+    {
+      "id": "codepen-experiments",
+      "title": "CodePen Experiments",
+      "category": "experiment",
+      "status": "paused",
+      "phase": "",
+      "year": "",
+      "summary": "Physics simulations and 2D game-mechanic experiments in JavaScript.",
+      "description": "A collection of physics simulations and 2D game-mechanic experiments, covering collision detection, physics resolution and other game programming problems. I add to it whenever I'm trying out something new in JavaScript.",
+      "platforms": [
+        "Browser"
+      ],
+      "tags": [
+        "Physics",
+        "Prototypes"
+      ],
+      "tech": [
+        "JavaScript"
+      ],
+      "links": [
+        {
+          "label": "View on CodePen",
+          "url": "https://codepen.io/cp-pens/",
+          "kind": "codepen"
+        }
+      ],
+      "embed": {
+        "kind": "codepen",
+        "user": "cp-pens",
+        "id": "JeGWJm"
+      },
+      "cover": "",
+      "screenshots": [],
+      "featured": false
+    },
+    {
+      "id": "webgl-engine",
+      "title": "2D Engine — JavaScript / TypeScript / WebGL2",
+      "category": "experiment",
+      "status": "shelved",
+      "phase": "shelved",
+      "year": "",
+      "summary": "Three iterations of a from-scratch 2D engine with a custom WebGL2 renderer.",
+      "description": "Across three versions of this project I built complete ECS architectures, asset management, audio managers and scene managers from scratch. It started in JavaScript and moved to TypeScript. I'd begun a custom WebGL2 renderer when I realised I enjoyed engine work enough to try it in a more game-appropriate language: C++.",
+      "platforms": [],
+      "tags": [
+        "Engine",
+        "ECS"
+      ],
+      "tech": [
+        "JavaScript",
+        "TypeScript",
+        "WebGL2"
+      ],
+      "links": [],
+      "embed": null,
+      "cover": "",
+      "screenshots": [],
+      "featured": false
+    },
+    {
+      "id": "opengl-engine",
+      "title": "2D Engine — C++ / OpenGL",
+      "category": "experiment",
+      "status": "shelved",
+      "phase": "shelved",
+      "year": "",
+      "summary": "A C++ engine built while following The Cherno's engine series.",
+      "description": "I built this 2D engine in C++ and OpenGL while following The Cherno's YouTube series. It taught me a lot, but the scope got too big. I realised that if I wanted to make games before I retired, I should use an existing engine rather than build my own.",
+      "platforms": [],
+      "tags": [
+        "Engine"
+      ],
+      "tech": [
+        "C++",
+        "OpenGL"
+      ],
+      "links": [],
+      "embed": null,
+      "cover": "",
+      "screenshots": [],
+      "featured": false
+    },
+    {
+      "id": "parkour-arena-shooter",
+      "title": "3D Parkour Arena Shooter",
+      "category": "game",
+      "status": "shelved",
+      "phase": "shelved",
+      "year": "",
+      "summary": "A multiplayer movement-shooter prototype.",
+      "description": "A parkour-based multiplayer shooter concept built in Godot. The movement had some interesting ideas, but other projects took priority. I may bring the core movement system back in a future project.",
+      "platforms": [],
+      "tags": [
+        "3D",
+        "Shooter",
+        "Multiplayer"
+      ],
+      "tech": [
+        "Godot"
+      ],
+      "links": [],
+      "embed": null,
+      "cover": "",
+      "screenshots": [],
+      "featured": false
+    }
+  ]
+}
