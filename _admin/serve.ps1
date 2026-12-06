@@ -81,7 +81,10 @@ if (-not $NoBrowser) { Start-Process "$SiteOrigin/_admin/" }
 
 try {
   while ($listener.IsListening) {
-    $ctx = $listener.GetContext()
+    # Wait in short slices instead of a blocking GetContext(), so Ctrl+C can stop the script.
+    $pending = $listener.GetContextAsync()
+    while (-not $pending.AsyncWaitHandle.WaitOne(200)) { }
+    $ctx = $pending.GetAwaiter().GetResult()
     $req = $ctx.Request
     $path = $req.Url.AbsolutePath
     try {
@@ -138,4 +141,6 @@ try {
   }
 } finally {
   $listener.Stop()
+  $listener.Close()
+  Write-Host "  Stopped." -ForegroundColor DarkGray
 }
