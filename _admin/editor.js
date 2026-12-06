@@ -30,7 +30,7 @@
     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
     .then(function (j) { state.token = j.token; return load(); })
     .catch(function () {
-      banner('The editor needs the local server to save. Run <code>powershell -ExecutionPolicy Bypass -File _admin\\serve.ps1</code> from the repo folder, then open <code>http://localhost:8080/_admin/</code>.');
+      banner('The editor needs the local server to save. Run <code>powershell -ExecutionPolicy Bypass -File _admin\\serve.ps1</code> from the repo folder, then open the editor address it prints (normally <code>http://localhost:8080/_admin/</code>).');
       $('#ed-save').disabled = true;
       return load();
     });
@@ -260,7 +260,14 @@
       case 'itch': case 'steam': case 'otherLabel': case 'otherUrl': writeLinks(p); break;
       case 'summary': p.summary = t.value; break;
       case 'category': p.category = t.value; break;
-      case 'phase': p.phase = t.value; break;
+      case 'phase':
+        p.phase = t.value;
+        // Picking Released, Jam entry or Shelved as the phase sets the status too;
+        // moving a finished project back to a development phase makes it In progress.
+        if (FINAL_PHASES.indexOf(p.phase) !== -1) p.status = p.phase;
+        else if (p.phase && FINAL_PHASES.indexOf(p.status) !== -1) p.status = 'in-progress';
+        $('#f-status').value = p.status;
+        break;
       case 'year': p.year = t.value.trim(); break;
       case 'tags': p.tags = list(t.value); break;
       case 'tech': p.tech = list(t.value); break;

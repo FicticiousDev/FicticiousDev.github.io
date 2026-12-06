@@ -10,7 +10,7 @@ From the repo folder, in PowerShell:
 powershell -ExecutionPolicy Bypass -File _admin\serve.ps1
 ```
 
-This opens `http://localhost:8080/_admin/` (the site itself is at `http://localhost:8080/`). Press Ctrl+C in that window to stop it.
+This opens `http://localhost:8080/_admin/` (the site itself is at `http://localhost:8080/`). If another program already uses port 8080 (for example a VS Code live-server extension), the script picks the next free port and prints it. Press Ctrl+C in that window to stop it.
 
 ## Use it
 
@@ -28,4 +28,4 @@ git push
 
 ## Safety
 
-The server only listens on localhost. Its write endpoints only accept requests from `http://localhost:8080` that carry a per-session token, and they can only write `data/projects.json` or images under `images/projects/`.
+The server only listens on localhost. Its write endpoints only accept requests from its own `http://localhost:<port>` origin that carry a per-session token, and they can only write `data/projects.json` or images under `images/projects/`.

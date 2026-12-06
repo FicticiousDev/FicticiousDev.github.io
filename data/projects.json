@@ -9,7 +9,7 @@
       "phase": "released",
       "year": "2024",
       "summary": "Tower defence where the monsters only exist once you light them up.",
-      "description": "A tower defence game inspired by Kingdom Rush, with a twist: monsters are hidden in darkness, so you have to build illumination towers before your defensive towers can target anything. Where you put the light decides whether you win.",
+      "description": "A tower defence game inspired by Kingdom Rush, with a twist: monsters are hidden in darkness, so you have to build illumination towers before your defensive towers can target anything. Where you put the light decides whether you win. Featuring completely hand-drawn assets.",
       "platforms": [
         "Browser",
         "Windows",
@@ -37,9 +37,11 @@
         "kind": "itch",
         "id": "3023851"
       },
-      "cover": "images/projects/night-wave/01.jpg",
+      "cover": "images/projects/night-wave/mxbnssdx00b.webp",
       "screenshots": [
-        "images/projects/night-wave/01.jpg"
+        "images/projects/night-wave/mxbnssdx00b.webp",
+        "images/projects/night-wave/01.jpg",
+        "images/projects/night-wave/mxbnssav3e2.webp"
       ],
       "featured": true
     },
@@ -51,7 +53,7 @@
       "phase": "released",
       "year": "2026",
       "summary": "A minimalist precision platformer built for speedrunning.",
-      "description": "A 2D precision platformer about platforming puzzles and speedrunning. It was my testing ground for the movement I want in the soulsvania project. I made nearly all of it myself, including the art, animation and sound. The only exceptions are the fonts and the button-prompt icons.",
+      "description": "A 2D precision platformer about platforming puzzles and speed-running. It was my testing ground for the movement I want in the soulsvania project. I challenged myself to make as much of it myself as possible, including the art, animation and sound. The only exceptions are the fonts and the button-prompt icons.",
       "platforms": [
         "Browser",
         "Windows",
@@ -80,9 +82,12 @@
         "kind": "itch",
         "id": "4213428"
       },
-      "cover": "images/projects/there-be-spikes/01.jpg",
+      "cover": "images/projects/there-be-spikes/mxbntpzst4l.webp",
       "screenshots": [
-        "images/projects/there-be-spikes/01.jpg"
+        "images/projects/there-be-spikes/mxbntpzst4l.webp",
+        "images/projects/there-be-spikes/mxbntq2eh4e.webp",
+        "images/projects/there-be-spikes/01.jpg",
+        "images/projects/there-be-spikes/mxbntq4z3z7.webp"
       ],
       "featured": true
     },
@@ -118,9 +123,11 @@
         "kind": "itch",
         "id": "3907764"
       },
-      "cover": "images/projects/last-light/01.jpg",
+      "cover": "images/projects/last-light/mxbnu7td2qe.webp",
       "screenshots": [
-        "images/projects/last-light/01.jpg"
+        "images/projects/last-light/mxbnu7td2qe.webp",
+        "images/projects/last-light/01.jpg",
+        "images/projects/last-light/mxbnu7y6hm3.webp"
       ],
       "featured": true
     },
@@ -129,7 +136,7 @@
       "title": "40K List Builder",
       "category": "app",
       "status": "released",
-      "phase": "released",
+      "phase": "shelved",
       "year": "2018",
       "summary": "A web army list builder for Warhammer 40K 8th edition. No longer maintained.",
       "description": "A web-based army list builder for Warhammer 40K 8th Edition, built out of frustration with the tools that existed at the time. It supports Craftworlds, Harlequins and Ynnari.\n\nI'm not maintaining it while I'm not playing 40K. I'd like to replace it with a more feature-rich, up-to-date version one day.",
@@ -161,13 +168,13 @@
     },
     {
       "id": "dice-roguelite",
-      "title": "Dice Rogue-lite",
+      "title": "Fatecast",
       "category": "game",
       "status": "in-progress",
-      "phase": "design",
+      "phase": "production",
       "year": "2026",
-      "summary": "A hex-grid rogue-lite where the dice you collect are the whole combat system.",
-      "description": "A mix of 2D and 3D, currently in the design phase. You move a character with simplified, Warhammer-style stats around a 2D hexagonal grid. Every room is a new encounter, and the routes through a run are procedural, a bit like Hades.\n\nThe dice are the 3D part and the core mechanic. You grow and refine a collection of them over the run. At the start of each turn you assign dice to movement, defence or attack, then roll them to decide what happens.",
+      "summary": "A dice-building rogue-lite where the dice you roll determine what moves you can make.",
+      "description": "A 3D dice-building rogue-lite. Move and fight your way through semi-procedural hex-grid levels where the roll of the dice determines what you can do each turn. Every room is a new encounter, and the routes through a run are procedural.\n\nThe dice are the core mechanic. You grow and upgrade, and refine a collection of them over the run. Unlock characters, equipment, dice, and cosmetics as you play.",
       "platforms": [],
       "tags": [
         "Rogue-lite",

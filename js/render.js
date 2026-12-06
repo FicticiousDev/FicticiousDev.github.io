@@ -48,7 +48,13 @@
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function statusOf(p) { return STATUS[p.status] || STATUS.shelved; }
-  function groupOf(p) { return statusOf(p).group; }
+  // Paused and shelved projects stay under Playable now if they can still be launched
+  // (any link) and have at least one image.
+  function launchable(p) { return (p.links || []).some(function (l) { return l && l.url; }); }
+  function groupOf(p) {
+    var g = statusOf(p).group;
+    return g === 'archive' && launchable(p) && images(p).length ? 'live' : g;
+  }
 
   /* Screenshots in display order. `cover` picks the background image; it falls back to the first screenshot. */
   function images(p) {

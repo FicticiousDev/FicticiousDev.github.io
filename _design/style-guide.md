@@ -89,8 +89,8 @@ Every project shows a mono status tag with a coloured dot.
 | `jam` | JAM ENTRY | sea | Playable now |
 | `in-progress` | IN PROGRESS | ember | In development |
 | `design` | DESIGN | lilac, hollow dot | In development |
-| `paused` | PAUSED | sand, hollow dot | Archive |
-| `shelved` | SHELVED | rose | Archive |
+| `paused` | PAUSED | sand, hollow dot | Archive, or Playable now if it has a link and an image |
+| `shelved` | SHELVED | rose | Archive, or Playable now if it has a link and an image |
 
 Projects can show a phase track: **Concept → Design → Prototype → Production → Polish → Released**. Completed segments are ember, and the final segment is mint for Released. **Jam entry** also fills the track, with a sea-green final segment. **Shelved** sits outside the sequence: the track is empty and the label is rose. A phase is optional, and with "None" no track is shown.
 

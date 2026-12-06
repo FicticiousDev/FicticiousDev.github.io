@@ -7,6 +7,7 @@
     powershell -ExecutionPolicy Bypass -File _admin\serve.ps1 -Port 8090
 
   Serves the site at http://localhost:<Port>/ and the editor at /_admin/.
+  If the port is taken by another program, the next free port is used (shown on start).
   Write endpoints only accept requests from this origin with the per-session token,
   and only touch data/projects.json and images/projects/**.
 #>
@@ -14,7 +15,6 @@ param([int]$Port = 8080, [switch]$NoBrowser)
 
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$SiteOrigin = "http://localhost:$Port"
 $Token = [guid]::NewGuid().ToString('N')
 
 $Mime = @{
@@ -58,9 +58,19 @@ function ReadBody($req) {
   return $ms.ToArray()
 }
 
-$listener = New-Object Net.HttpListener
-$listener.Prefixes.Add("$SiteOrigin/")
-$listener.Start()
+# Take the requested port, or the next free one if something else (e.g. a VS Code
+# live-server extension) already has it.
+$listener = $null
+for ($p = $Port; $p -lt $Port + 20; $p++) {
+  if (Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue) { continue }
+  $try = New-Object Net.HttpListener
+  $try.Prefixes.Add("http://localhost:$p/")
+  try { $try.Start(); $listener = $try; break } catch { $try.Close() }
+}
+if (-not $listener) { Write-Host "  No free port between $Port and $($Port + 19)." -ForegroundColor Red; exit 1 }
+if ($p -ne $Port) { Write-Host "  Port $Port is in use by another program, using $p instead." -ForegroundColor DarkYellow }
+$Port = $p
+$SiteOrigin = "http://localhost:$Port"
 Write-Host ""
 Write-Host "  Site    $SiteOrigin/" -ForegroundColor Gray
 Write-Host "  Editor  $SiteOrigin/_admin/" -ForegroundColor Yellow
